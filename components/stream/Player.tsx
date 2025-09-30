@@ -6,20 +6,20 @@ import Playlist from "./Playlist";
 import ProgressBar from "./ProgressBar";
 import VolumeControl from "./VolumeControl";
 import FullscreenButton from "./FullScreen";
-import { VideoItem } from "../types";
+import { VideoItem } from "../../types";
 
 interface PlayerProps {
   src: string;
   type?: "url" | "local";
   playlist?: VideoItem[];
-  title?: string;
+  // title?: string;
 }
 
 export default function Player({
   src,
   type = "local",
   playlist = [],
-  title,
+  // title,
 }: PlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);

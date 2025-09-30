@@ -14,10 +14,17 @@ const VolumeControl: React.FC<VolumeControlProps> = ({
   onVolumeChange,
   onMuteToggle,
 }) => {
+  const isMobile = typeof window !== "undefined" && /Mobi|Android/i.test(navigator.userAgent);
+  
   return (
     <div
       className="volume-control"
-      style={{ display: "flex", alignItems: "center", gap: 8 }}
+      style={{ 
+        display: "flex", 
+        alignItems: "center", 
+        gap: 8,
+        flexDirection: isMobile ? "column" : "row"
+      }}
     >
       <button
         onClick={onMuteToggle}
@@ -41,7 +48,12 @@ const VolumeControl: React.FC<VolumeControlProps> = ({
         step={0.01}
         value={muted ? 0 : volume}
         onChange={(e) => onVolumeChange(Number(e.target.value))}
-        style={{ width: 80 }}
+        style={{ 
+          width: isMobile ? 60 : 80,
+          height: isMobile ? 80 : "auto",
+          transform: isMobile ? "rotate(-90deg)" : "none",
+          transformOrigin: "center"
+        }}
       />
     </div>
   );

@@ -5,7 +5,7 @@ import Image from "next/image";
 interface Video {
   id: string;
   title: string;
-  thumbnail: string;
+  thumbnail?: string;
 }
 
 interface PlaylistProps {
@@ -50,7 +50,7 @@ const Playlist: React.FC<PlaylistProps> = ({
             }}
           >
             <Image
-              src={video.thumbnail}
+              src={video.thumbnail ?? ""}
               alt={video.title}
               width={60}
               height={34}

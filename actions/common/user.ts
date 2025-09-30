@@ -2,12 +2,17 @@
 import prisma from "@/lib/db";
 import { signupSchema } from "@/lib/zodSchema";
 import { z } from "zod";
-import { auth } from "@/lib/auth";
+import { auth } from "../../lib/auth";
 import bcrypt from "bcryptjs";
 
 export async function newUser(data: z.infer<typeof signupSchema>) {
   const { username, phone, password } = data;
-
+  const session = await auth();
+  if (!session) {
+    return {
+      message: "Unauthorized",
+    };
+  }
   // Check if the user already exists
   const existingUser = await prisma.user.findUnique({
     where: { phone },

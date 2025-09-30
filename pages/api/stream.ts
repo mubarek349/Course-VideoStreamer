@@ -1,4 +1,3 @@
-// pages/api/stream.ts
 import type { NextApiRequest, NextApiResponse } from "next";
 import fs from "fs";
 import path from "path";
@@ -7,7 +6,6 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  // const session = await auth()
   const { file } = req.query;
 
   if (!file || typeof file !== "string") {
@@ -15,7 +13,6 @@ export default async function handler(
     return;
   }
 
-  // Prevent directory traversal
   const safeFile = path.basename(file);
   const videoPath = path.resolve("./file/videos", safeFile);
 
@@ -32,7 +29,7 @@ export default async function handler(
     return;
   }
 
-  const CHUNK_SIZE = 10 ** 6; // 1MB
+  const CHUNK_SIZE = 10 ** 6;
   const start = Number(range.replace(/\D/g, ""));
   const end = Math.min(start + CHUNK_SIZE, videoSize - 1);
 
