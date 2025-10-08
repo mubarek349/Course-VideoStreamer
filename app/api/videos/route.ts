@@ -1,20 +1,18 @@
 import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
-
-const prisma = new PrismaClient();
+import prisma from "../../../lib/db";
 
 export async function GET() {
   try {
-    const subActivities = await prisma.subActivity.findMany({
+    const chapters = await prisma.chapter.findMany({
       include: {
-        activity: true,
+        course: true,
       },
       orderBy: {
-        titleEn: 'asc',
+        position: 'asc',
       },
     });
 
-    return NextResponse.json({ videos: subActivities });
+    return NextResponse.json({ videos: chapters });
   } catch (error) {
     console.error("Error fetching videos:", error);
     return NextResponse.json({ error: "Failed to fetch videos" }, { status: 500 });
